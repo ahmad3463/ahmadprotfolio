@@ -1,0 +1,5 @@
+RewriteEngine On
+RewriteRule ^uploads/ - [L]
+RewriteRule ^(config|controllers|helpers|middleware|routes|database)/ - [R=404,L]
+RewriteRule ^\.env - [R=404,L]
+RewriteRule ^api/ api/index.php [L,QSA]

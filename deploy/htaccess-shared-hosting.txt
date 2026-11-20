@@ -1,0 +1,9 @@
+# Save as ".htaccess" inside public_html (see README, Option A)
+RewriteEngine On
+RewriteRule ^uploads/ - [L]
+RewriteRule ^(config|controllers|helpers|middleware|routes|database)/ - [R=404,L]
+RewriteRule ^(\.env|router\.php)$ - [R=404,L]
+RewriteRule ^api/ api/index.php [L,QSA]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
