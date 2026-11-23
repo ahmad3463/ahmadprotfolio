@@ -21,5 +21,11 @@ api.interceptors.response.use(
   }
 );
 
-export const assetUrl = (p) => (p ? `${import.meta.env.VITE_ASSET_BASE || ''}/${p}` : '');
+export const assetUrl = (p) => {
+  if (!p) return '';
+
+  const path = p.replace(/^\/+/, '');
+
+  return `${import.meta.env.VITE_ASSET_BASE || ''}/backend/${path}`;
+};
 export default api;
